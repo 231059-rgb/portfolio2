@@ -8,7 +8,190 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --burgundy: #4a0e1a;
+      --burgundy-dark: #2e0810;
+      --cream: #f5efe6;
+      --olive: #6b6b3a;
+      --text: #1a1a1a;
+      --text-light: #f5efe6;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Хедер стеклянный */
+    .header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(74, 14, 26, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(245, 239, 230, 0.15);
+    }
+    .header__inner {
+      max-width: 1200px; margin: 0 auto; padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px; color: var(--cream); text-decoration: none;
+    }
+    .nav { display: flex; gap: 24px; }
+    .nav a {
+      color: var(--cream); text-decoration: none; font-size: 14px;
+      opacity: 0.85; transition: opacity 0.2s;
+    }
+    .nav a:hover { opacity: 1; }
+
+    /* Кнопки */
+    .btn {
+      display: inline-block; padding: 12px 24px;
+      background: var(--olive); color: var(--cream);
+      text-decoration: none; border: none; border-radius: 6px;
+      font-size: 14px; cursor: pointer; transition: background 0.2s;
+    }
+    .btn:hover { background: #55552e; }
+    .btn--small { padding: 8px 16px; font-size: 13px; }
+    .btn--outline {
+      background: transparent; border: 1px solid var(--burgundy); color: var(--burgundy);
+    }
+
+    /* Первый экран */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; padding: 0 24px;
+      background:
+        linear-gradient(90deg, rgba(46,8,16,0.85) 0%, rgba(46,8,16,0.35) 60%),
+        url('hero.png') center/cover no-repeat;
+      color: var(--cream);
+    }
+    .hero__content { max-width: 640px; }
+    .hero__label { letter-spacing: 3px; font-size: 13px; opacity: 0.8; }
+    .hero__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px; line-height: 1.1; margin: 16px 0;
+    }
+    .hero__title span { color: var(--olive); }
+    .hero__subtitle { font-size: 18px; margin-bottom: 32px; opacity: 0.9; }
+
+    /* Секции */
+    .section { padding: 96px 0; }
+    .section--cream { background: var(--cream); }
+    .section--burgundy { background: var(--burgundy); color: var(--cream); }
+    .section__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px; margin-bottom: 32px;
+    }
+    .section__title--light { color: var(--cream); }
+    .section__subtitle { margin-bottom: 48px; opacity: 0.85; }
+    .section__head { display: flex; justify-content: space-between; align-items: center; }
+
+    /* Зернистый фон */
+    .grain { position: relative; }
+    .grain::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    }
+
+    /* О себе — прозрачное фото */
+    .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+    .about__text p { margin-bottom: 16px; }
+    .about__image {
+      display: flex; justify-content: center; align-items: flex-end;
+      background: transparent; position: relative; z-index: 1;
+    }
+    .about__image img {
+      width: 100%; max-width: 420px; height: auto; display: block;
+      background: transparent; border-radius: 0;
+      filter: drop-shadow(0 20px 30px rgba(46, 8, 16, 0.35));
+    }
+    .stats { display: flex; gap: 32px; margin-top: 32px; flex-wrap: wrap; }
+    .stat { display: flex; flex-direction: column; }
+    .stat strong { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--burgundy); }
+    .stat span { font-size: 13px; opacity: 0.7; }
+
+    /* Инструменты */
+    .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+    .tool {
+      padding: 24px; border: 1px solid rgba(245, 239, 230, 0.15); border-radius: 8px;
+      background: rgba(245, 239, 230, 0.05);
+    }
+    .tool__icon { font-size: 28px; display: block; margin-bottom: 12px; }
+    .tool h3 { font-size: 18px; margin-bottom: 8px; }
+    .tool p { font-size: 13px; opacity: 0.85; margin-bottom: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span {
+      font-size: 11px; padding: 4px 8px; border-radius: 4px;
+      background: rgba(107, 107, 58, 0.4); color: var(--cream);
+    }
+
+    /* Проекты — 8 карточек */
+    .projects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .project__image {
+      overflow: hidden; border-radius: 8px; margin-bottom: 16px;
+      background: var(--burgundy-dark); aspect-ratio: 4 / 3;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .project__image img {
+      width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s;
+    }
+    .project:hover .project__image img { transform: scale(1.05); }
+    .project__tag {
+      display: inline-block; font-size: 11px; padding: 4px 8px;
+      background: var(--burgundy); color: var(--cream); border-radius: 4px; margin-bottom: 8px;
+    }
+    .project__title { font-size: 16px; margin-bottom: 6px; line-height: 1.3; }
+    .project__desc { font-size: 13px; opacity: 0.8; }
+
+    /* Контакты */
+    .contact { max-width: 600px; }
+    .contact__text { margin-bottom: 32px; opacity: 0.9; }
+    .form { display: flex; flex-direction: column; gap: 16px; }
+    .form input, .form textarea {
+      padding: 12px 16px; border: none; border-radius: 6px;
+      font-family: inherit; font-size: 14px;
+    }
+    .form textarea { resize: vertical; }
+
+    /* Подвал — мятая бумага */
+    .footer {
+      background:
+        linear-gradient(rgba(46,8,16,0.9), rgba(46,8,16,0.9)),
+        url('B9.png') center/cover no-repeat;
+      padding: 48px 24px; color: var(--cream);
+    }
+    .footer__inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer__logo { font-family: 'Playfair Display', serif; font-size: 28px; }
+    .footer__copy { font-size: 13px; opacity: 0.7; }
+    .footer__socials { display: flex; gap: 16px; }
+    .footer__socials a { color: var(--cream); text-decoration: none; font-size: 13px; opacity: 0.8; }
+
+    @media (max-width: 1024px) {
+      .projects { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav { display: none; }
+      .hero__title { font-size: 42px; }
+      .about { grid-template-columns: 1fr; gap: 32px; }
+      .projects { grid-template-columns: 1fr; }
+      .section { padding: 64px 0; }
+      .section__title { font-size: 32px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -164,6 +347,22 @@
     </div>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    document.querySelector('.form').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Спасибо! Сообщение отправлено.');
+      e.target.reset();
+    });
+  </script>
 </body>
 </html>
