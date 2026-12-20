@@ -96,7 +96,7 @@
     transform: translateY(-2px);
   }
 
-  /* ===== HERO: КАРТИНКА — САМЫЙ НИЖНИЙ СЛОЙ, ТЕКСТ И ФОТО — ПОВЕРХ ===== */
+  /* ===== HERO: КАРТИНКА — ОБЫЧНЫЙ <img> ПОД ТЕКСТОМ И ФОТО ===== */
   #hero {
     position: relative;
     z-index: 3;
@@ -111,25 +111,25 @@
     min-height: 80vh;
     position: relative;
     overflow: hidden;
-
-    /* ↓↓↓ ИМЯ ФАЙЛА: цветы.jpg ↓↓↓ */
-    background-image: url('цветы.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-color: var(--bg);
+    background-color: var(--bg); /* бордовый фон под картинкой */
   }
 
-  .hero::before {
-    content: '';
+  /* Картинка «цветы» — отдельный слой поверх бордового фона */
+  .hero-bg {
     position: absolute;
     inset: 0;
-    background: rgba(42, 5, 12, 0.08);
-    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     z-index: 0;
+    pointer-events: none;
+    user-select: none;
   }
 
-  .hero > * {
+  /* Текст и вырезанная фотка — поверх картинки */
+  .hero-text,
+  .hero-image {
     position: relative;
     z-index: 1;
   }
@@ -385,6 +385,11 @@
 
 <div class="container" id="hero">
   <div class="hero">
+
+    <!-- ↓↓↓ КАРТИНКА «ЦВЕТЫ» — ОТДЕЛЬНЫЙ СЛОЙ ПОД ТЕКСТОМ И ФОТО ↓↓↓ -->
+    <!-- ЗАМЕНИТЕ 'цветы.jpg' НА ТОЧНОЕ ИМЯ ФАЙЛА (например, 'цветы.png') -->
+    <img class="hero-bg" src="цветы.jpg" alt="" aria-hidden="true">
+
     <div class="hero-text">
       <div class="sub">Портфолио</div>
       <h1>Я Ощепкина<br>Анастасия</h1>
