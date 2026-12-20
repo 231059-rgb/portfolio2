@@ -32,7 +32,7 @@
     position: relative;
   }
 
-  /* ЗЕРНИСТЫЙ ФОН (не перекрывает hero — у hero свой z-index) */
+  /* ЗЕРНО — фиксированный слой, но hero его перекрывает своим z-index */
   body::before {
     content: '';
     position: fixed;
@@ -96,10 +96,10 @@
     transform: translateY(-2px);
   }
 
-  /* ===== HERO С ФОНОВОЙ КАРТИНКОЙ «ЦВЕТЫ» ===== */
+  /* ===== HERO: КАРТИНКА — САМЫЙ НИЖНИЙ СЛОЙ, ТЕКСТ И ФОТО — ПОВЕРХ ===== */
   #hero {
     position: relative;
-    z-index: 3;            /* ВАЖНО: выше слоя зерна, иначе картинку не видно */
+    z-index: 3;   /* ВАЖНО: выше body::before (z-index: 1), иначе зерно перекроет */
   }
   .hero {
     display: grid;
@@ -110,23 +110,27 @@
     padding-top: 100px;
     min-height: 80vh;
     position: relative;
+    overflow: hidden;
 
-    /* ↓↓↓ ЗАМЕНИТЕ ИМЯ ФАЙЛА НА ВАШЕ (например, 'цветы.jpg' или 'flowers.png') ↓↓↓ */
+    /* ↓↓↓ ЗАМЕНИТЕ 'flowers.jpg' НА ТОЧНОЕ ИМЯ ВАШЕГО ФАЙЛА ↓↓↓ */
     background-image: url('flowers.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-color: var(--bg); /* если файла нет — бордовый фон */
+    background-color: var(--bg);
   }
-  /* Лёгкое затемнение, чтобы текст читался (0.12 — цветы остаются видны) */
+
+  /* Затемнение — почти прозрачное, чтобы цветы были видны */
   .hero::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(42, 5, 12, 0.12);
+    background: rgba(42, 5, 12, 0.08);
     pointer-events: none;
     z-index: 0;
   }
+
+  /* Текст и фото — поверх картинки */
   .hero > * {
     position: relative;
     z-index: 1;
@@ -138,7 +142,7 @@
     line-height: 1.1;
     margin-bottom: 10px;
     color: #fff;
-    text-shadow: 0 2px 18px rgba(0,0,0,0.45);
+    text-shadow: 0 2px 18px rgba(0,0,0,0.55);
   }
   .hero-text .sub {
     font-size: 1.1em;
@@ -147,9 +151,13 @@
     text-transform: uppercase;
     margin-bottom: 25px;
     font-family: system-ui, sans-serif;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
   }
   .hero-text .line {
     width: 60px; height: 2px; background: var(--accent); margin-bottom: 25px;
+  }
+  .hero-text p {
+    text-shadow: 0 2px 10px rgba(0,0,0,0.55);
   }
   .hero-image img {
     width: 100%;
@@ -159,6 +167,7 @@
     background: transparent;
     box-shadow: none;
     border-radius: 0;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.45));
   }
 
   .about-section {
@@ -382,12 +391,12 @@
       <div class="sub">Портфолио</div>
       <h1>Я Ощепкина<br>Анастасия</h1>
       <div class="line"></div>
-      <p style="font-family: system-ui, sans-serif; color: var(--muted); max-width: 380px;">
+      <p style="font-family: system-ui, sans-serif; color: #f0d8de; max-width: 380px;">
         Веб-разработчик и дизайнер. Создаю сайты, мобильные приложения, полиграфию и визуальные проекты.
       </p>
     </div>
     <div class="hero-image">
-      <img src="hero.jpg" alt="Анастасия Ощепкина" onerror="this.onerror=null; this.src='hero.png';">
+      <img src="hero.png" alt="Анастасия Ощепкина" onerror="this.onerror=null; this.src='hero.jpg';">
     </div>
   </div>
 </div>
