@@ -106,7 +106,25 @@
     /* О себе */
     .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
     .about__text p { margin-bottom: 16px; }
-    .about__image img { width: 100%; border-radius: 8px; }
+
+    .about__image {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      background: transparent;
+      position: relative;
+      z-index: 1;
+    }
+    .about__image img {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+      background: transparent;
+      border-radius: 0;
+      filter: drop-shadow(0 20px 30px rgba(46, 8, 16, 0.35));
+    }
+
     .stats { display: flex; gap: 32px; margin-top: 32px; flex-wrap: wrap; }
     .stat { display: flex; flex-direction: column; }
     .stat strong { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--burgundy); }
@@ -127,17 +145,25 @@
       background: rgba(107, 107, 58, 0.4); color: var(--cream);
     }
 
-    /* Проекты */
-    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    .project__image { overflow: hidden; border-radius: 8px; margin-bottom: 16px; }
-    .project__image img { width: 100%; display: block; transition: transform 0.4s; }
+    /* Проекты — 8 карточек */
+    .projects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .project__image {
+      overflow: hidden; border-radius: 8px; margin-bottom: 16px;
+      background: var(--burgundy-dark);
+      aspect-ratio: 4 / 3;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .project__image img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s;
+    }
     .project:hover .project__image img { transform: scale(1.05); }
     .project__tag {
       display: inline-block; font-size: 11px; padding: 4px 8px;
       background: var(--burgundy); color: var(--cream); border-radius: 4px; margin-bottom: 8px;
     }
-    .project__title { font-size: 18px; margin-bottom: 6px; }
-    .project__desc { font-size: 14px; opacity: 0.8; }
+    .project__title { font-size: 16px; margin-bottom: 6px; line-height: 1.3; }
+    .project__desc { font-size: 13px; opacity: 0.8; }
 
     /* Контакты */
     .contact { max-width: 600px; }
@@ -167,6 +193,9 @@
     .footer__socials a { color: var(--cream); text-decoration: none; font-size: 13px; opacity: 0.8; }
 
     /* Адаптив */
+    @media (max-width: 1024px) {
+      .projects { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 768px) {
       .nav { display: none; }
       .hero__title { font-size: 42px; }
@@ -247,24 +276,63 @@
         <a href="#" class="link">Все проекты →</a>
       </div>
       <div class="projects">
+
         <article class="project">
           <div class="project__image"><img src="ПР1.png" alt="Персональный сайт-портфолио"></div>
           <span class="project__tag">Веб-дизайн</span>
           <h3 class="project__title">Персональный сайт-портфолио</h3>
           <p class="project__desc">Разработка концепции и дизайна личного сайта. Тёмная цветовая гамма, акцент на визуальном образе и типографике.</p>
         </article>
+
         <article class="project">
-          <div class="project__image"><img src="ПР2.png" alt="Сайт цветочного магазина"></div>
+          <div class="project__image"><img src="ПР2.png" alt="Сайт цветочного магазина «Букетная Симфония»"></div>
           <span class="project__tag">Веб-дизайн</span>
           <h3 class="project__title">Сайт цветочного магазина «Букетная Симфония»</h3>
           <p class="project__desc">Создание сайта для магазина цветов: разработка структуры, дизайн каталога, страниц с букетами и формы заказа.</p>
         </article>
+
         <article class="project">
           <div class="project__image"><img src="ПР3.png" alt="Сайт-портфолио 2.0"></div>
           <span class="project__tag">Веб-разработка</span>
           <h3 class="project__title">Сайт-портфолио 2.0</h3>
           <p class="project__desc">Обновлённая версия портфолио с современной подачей проектов, галереей работ и адаптацией под мобильные.</p>
         </article>
+
+        <article class="project">
+          <div class="project__image"><img src="ПР4.png" alt="Приложение для поиска историй"></div>
+          <span class="project__tag">Мобильное приложение</span>
+          <h3 class="project__title">Приложение для поиска историй</h3>
+          <p class="project__desc">Дизайн мобильного приложения: экраны ленты, профиля и поиска. Работа с навигацией и карточками историй.</p>
+        </article>
+
+        <article class="project">
+          <div class="project__image"><img src="ПР5.png" alt="Рекламный ролик для ресторана «7 Граней»"></div>
+          <span class="project__tag">Рекламное видео</span>
+          <h3 class="project__title">Рекламный ролик для ресторана «7 Граней»</h3>
+          <p class="project__desc">Серия постеров, афиш и рекламный ролик для ресторана с бильярдом. Работа с крупной типографикой, контрастным светом и атмосферой заведения.</p>
+        </article>
+
+        <article class="project">
+          <div class="project__image"><img src="ПР1.png" alt="Съёмка на плёнку"></div>
+          <span class="project__tag">Фотография</span>
+          <h3 class="project__title">Съёмка на плёнку</h3>
+          <p class="project__desc">Авторская серия аналоговых фотографий. Игра света и тени, портретные и постановочные кадры.</p>
+        </article>
+
+        <article class="project">
+          <div class="project__image"><img src="ПР2.png" alt="3D-моделирование в Blender"></div>
+          <span class="project__tag">3D-моделирование</span>
+          <h3 class="project__title">3D-моделирование в Blender</h3>
+          <p class="project__desc">Создание трёхмерных объектов и композиций: моделирование, работа с материалами, светом и рендерингом сцены.</p>
+        </article>
+
+        <article class="project">
+          <div class="project__image"><img src="ПР3.png" alt="Разработка айдентики и мерча"></div>
+          <span class="project__tag">Айдентика и мерч</span>
+          <h3 class="project__title">Разработка айдентики и мерча</h3>
+          <p class="project__desc">Создание фирменного стиля и мерча: логотипы, паттерны, цветовая палитра, брендированная продукция и носители.</p>
+        </article>
+
       </div>
     </div>
   </section>
