@@ -14,7 +14,6 @@
     --accent: #e8b4bc;
     --border: #6b1a28;
 
-    /* --- УСИЛЕННЫЕ ПАРАМЕТРЫ ЭФФЕКТОВ --- */
     --glass-bg: rgba(74, 14, 24, 0.50);
     --glass-border: rgba(232, 180, 188, 0.55);
     --glass-blur: 22px;
@@ -32,7 +31,8 @@
     line-height: 1.6;
     position: relative;
   }
-  /* ЗЕРНИСТЫЙ ФОН — усилен */
+
+  /* ЗЕРНИСТЫЙ ФОН (не перекрывает hero — у hero свой z-index) */
   body::before {
     content: '';
     position: fixed;
@@ -47,9 +47,7 @@
 
   .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-  /* ============================================================
-     СТЕКЛЯННАЯ ПАНЕЛЬ НАВИГАЦИИ
-     ============================================================ */
+  /* ===== СТЕКЛЯННАЯ НАВИГАЦИЯ ===== */
   .top-nav {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -98,9 +96,11 @@
     transform: translateY(-2px);
   }
 
-  /* ============================================================
-     HERO с фоновой картинкой «цветы»
-     ============================================================ */
+  /* ===== HERO С ФОНОВОЙ КАРТИНКОЙ «ЦВЕТЫ» ===== */
+  #hero {
+    position: relative;
+    z-index: 3;            /* ВАЖНО: выше слоя зерна, иначе картинку не видно */
+  }
   .hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -111,25 +111,22 @@
     min-height: 80vh;
     position: relative;
 
-    /* Фоновая картинка «цветы» — под всем содержимым hero */
+    /* ↓↓↓ ЗАМЕНИТЕ ИМЯ ФАЙЛА НА ВАШЕ (например, 'цветы.jpg' или 'flowers.png') ↓↓↓ */
     background-image: url('flowers.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-color: var(--bg); /* если картинки нет — останется бордовый */
-
-    /* Лёгкое зерно поверх картинки, чтобы фон не был «пластиковым» */
+    background-color: var(--bg); /* если файла нет — бордовый фон */
   }
-  /* Затемняющая подложка, чтобы текст читался поверх цветов */
+  /* Лёгкое затемнение, чтобы текст читался (0.12 — цветы остаются видны) */
   .hero::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(42, 5, 12, 0.45);
+    background: rgba(42, 5, 12, 0.12);
     pointer-events: none;
     z-index: 0;
   }
-  /* Контент hero — выше подложки */
   .hero > * {
     position: relative;
     z-index: 1;
@@ -302,9 +299,7 @@
   }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-  /* ============================================================
-     ПОДВАЛ С ТЕКСТУРОЙ МЯТОЙ БУМАГИ (усилено)
-     ============================================================ */
+  /* ===== ПОДВАЛ С МЯТОЙ БУМАГОЙ ===== */
   footer {
     padding: 60px 20px;
     text-align: center;
