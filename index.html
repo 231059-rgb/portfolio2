@@ -98,7 +98,7 @@
   /* ===== HERO: КАРТИНКА ПОВЕРХ БОРДОВОГО ФОНА, ТЕКСТ И ФОТО — ЕЩЁ ВЫШЕ ===== */
   #hero {
     position: relative;
-    z-index: 5;   /* ВЫШЕ слоя зерна (z-index: 1) */
+    z-index: 5;
   }
   .hero {
     display: grid;
@@ -113,7 +113,7 @@
     background-color: var(--bg);
   }
 
-  /* Картинка «цветы» — слой z-index: 1 (поверх бордового фона) */
+  /* Картинка «цветы.png» — слой z-index: 1 (поверх бордового фона) */
   .hero-bg {
     position: absolute;
     inset: 0;
@@ -385,10 +385,9 @@
 <div class="container" id="hero">
   <div class="hero">
 
-    <!-- ↓↓↓ КАРТИНКА «ЦВЕТЫ»: z-index 1, под текстом, но ПОВЕРХ бордового фона ↓↓↓ -->
-    <!-- ЗАМЕНИТЕ 'цветы.jpg' НА ТОЧНОЕ ИМЯ ФАЙЛА (например, 'цветы.png') -->
-    <img class="hero-bg" src="цветы.jpg" alt="" aria-hidden="true"
-         onerror="this.style.outline='3px solid red'; this.alt='ФАЙЛ НЕ НАЙДЕН: цветы.jpg';">
+    <!-- ↓↓↓ КАРТИНКА «ЦВЕТЫ.PNG»: слой 1, под текстом, поверх бордового фона ↓↓↓ -->
+    <img class="hero-bg" src="цветы.png" alt="" aria-hidden="true"
+         onerror="this.style.outline='3px solid red'; this.alt='ФАЙЛ НЕ НАЙДЕН: цветы.png';">
 
     <div class="hero-text">
       <div class="sub">Портфолио</div>
