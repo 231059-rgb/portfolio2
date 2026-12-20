@@ -453,4 +453,101 @@
         <div class="photo-gallery">
           <img src="Ф1.png" alt="Фото 1"><img src="Ф2.png" alt="Фото 2"><img src="Ф3.png" alt="Фото 3">
         </div>
-        <p>Авторская серия аналогов
+        <p>Авторская серия аналоговых фотографий. Игра света и тени, портретные и постановочные кадры.</p>
+      </div>
+
+      <div class="project-card" data-gallery="Б1.png">
+        <span class="tag">3D-моделирование</span>
+        <h3>3D-моделирование в Blender</h3>
+        <div class="single-image">
+          <img src="Б1.png" alt="3D-сцена в Blender" onerror="if(this.src.indexOf('.png')!==-1)this.src='Б1.jpg';else if(this.src.indexOf('.jpg')!==-1)this.src='Б1';else this.style.display='none';">
+        </div>
+        <p>Создание трёхмерных объектов и композиций: моделирование, работа с материалами, светом и рендерингом сцены.</p>
+      </div>
+
+      <div class="project-card" data-gallery="А1.png,А2.png">
+        <span class="tag">Айдентика и мерч</span>
+        <h3>Разработка айдентики и мерча</h3>
+        <div class="screens-2">
+          <img src="А1.png" alt="Айдентика — мерч 7 Граней" onerror="if(this.src.indexOf('.png')!==-1)this.src='А1.jpg';else if(this.src.indexOf('.jpg')!==-1)this.src='А1';else this.style.display='none';">
+          <img src="А2.png" alt="Айдентика — мерч Гжель" onerror="if(this.src.indexOf('.png')!==-1)this.src='А2.jpg';else if(this.src.indexOf('.jpg')!==-1)this.src='А2';else this.style.display='none';">
+        </div>
+        <p>Создание фирменного стиля и мерча: логотипы, паттерны, цветовая палитра, брендированная продукция и носители.</p>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<footer id="contacts">
+  <h2>Мои контакты</h2>
+  <div class="contacts-grid">
+    <div class="contacts-text">
+      <p>Телефон: <a href="tel:+79648839539">+7 964 883 95 39</a></p>
+      <p>Почта: <a href="mailto:nastya_bey_1@mail.ru">nastya_bey_1@mail.ru</a></p>
+      <p>Telegram: <a href="https://t.me/heynaastya">@heynaastya</a></p>
+    </div>
+    <div class="qr-block">
+      <img id="qrImg" src="qr-code.jpg" alt="QR-код Telegram"
+           onerror="if(this.src.indexOf('qr-code.jpg')!==-1)this.src='qr-code.png';else if(this.src.indexOf('qr-code.png')!==-1)this.src='qr-code';else this.style.display='none';">
+      <span>Наведи, чтобы написать</span>
+    </div>
+  </div>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ ВСЕХ ФОТО ПРОЕКТА -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-header">
+    <span id="lightbox-title">Проект</span>
+    <span class="lightbox-close" id="lightbox-close">✕</span>
+  </div>
+  <div class="lightbox-gallery" id="lightbox-gallery"></div>
+</div>
+
+<script>
+  const cards = document.querySelectorAll('.project-card');
+  const lightbox = document.getElementById('lightbox');
+  const gallery = document.getElementById('lightbox-gallery');
+  const titleEl = document.getElementById('lightbox-title');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const galleryData = card.getAttribute('data-gallery');
+      const title = card.querySelector('h3')?.textContent || 'Проект';
+
+      if (!galleryData) return;
+
+      const files = galleryData.split(',').map(s => s.trim()).filter(Boolean);
+      gallery.innerHTML = '';
+
+      files.forEach(file => {
+        const img = document.createElement('img');
+        img.src = file;
+        img.alt = title;
+        img.onerror = function() {
+          if (file.endsWith('.png')) this.src = file.replace('.png', '.jpg');
+          else if (file.endsWith('.jpg')) this.src = file.replace('.jpg', '');
+          else this.style.display = 'none';
+        };
+        gallery.appendChild(img);
+      });
+
+      titleEl.textContent = title;
+      lightbox.classList.add('open');
+    });
+  });
+
+  closeBtn.addEventListener('click', () => lightbox.classList.remove('open'));
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.classList.remove('open');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') lightbox.classList.remove('open');
+  });
+</script>
+
+</body>
+</html>
