@@ -32,7 +32,7 @@
     position: relative;
   }
 
-  /* ЗЕРНО — фиксированный слой, но hero его перекрывает своим z-index */
+  /* ЗЕРНО — фиксированный слой, hero его перекрывает своим z-index */
   body::before {
     content: '';
     position: fixed;
@@ -99,7 +99,7 @@
   /* ===== HERO: КАРТИНКА — САМЫЙ НИЖНИЙ СЛОЙ, ТЕКСТ И ФОТО — ПОВЕРХ ===== */
   #hero {
     position: relative;
-    z-index: 3;   /* ВАЖНО: выше body::before (z-index: 1), иначе зерно перекроет */
+    z-index: 3;
   }
   .hero {
     display: grid;
@@ -112,15 +112,14 @@
     position: relative;
     overflow: hidden;
 
-    /* ↓↓↓ ЗАМЕНИТЕ 'flowers.jpg' НА ТОЧНОЕ ИМЯ ВАШЕГО ФАЙЛА ↓↓↓ */
-    background-image: url('flowers.jpg');
+    /* ↓↓↓ ИМЯ ФАЙЛА: цветы.jpg ↓↓↓ */
+    background-image: url('цветы.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-color: var(--bg);
   }
 
-  /* Затемнение — почти прозрачное, чтобы цветы были видны */
   .hero::before {
     content: '';
     position: absolute;
@@ -130,7 +129,6 @@
     z-index: 0;
   }
 
-  /* Текст и фото — поверх картинки */
   .hero > * {
     position: relative;
     z-index: 1;
