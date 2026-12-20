@@ -13,24 +13,51 @@
     --muted: #c9a0a8;
     --accent: #e8b4bc;
     --border: #6b1a28;
+
+    /* --- НОВОЕ: параметры материальных эффектов (по курсовой) --- */
+    --glass-bg: rgba(74, 14, 24, 0.55);      /* полупрозрачная бордовая заливка */
+    --glass-border: rgba(232, 180, 188, 0.35); /* тонкая светлая граница */
+    --glass-blur: 14px;                       /* степень размытия */
+    --grain-opacity: 0.07;                    /* сила зерна */
+    --paper-opacity: 0.18;                    /* сила мятой бумаги */
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
+
   body {
     font-family: 'Georgia', 'Times New Roman', serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
+    /* --- НОВОЕ: зернистый фон через SVG-фильтр (нативный, без файла) --- */
+    position: relative;
   }
+  /* Слой зерна поверх всего фона */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Чтобы контент был выше слоя зерна */
+  body > * { position: relative; z-index: 2; }
+
   .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
+  /* --- НОВОЕ: СТЕКЛЯННАЯ НАВИГАЦИЯ (glassmorphism) --- */
   .top-nav {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(42, 5, 12, 0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
     display: flex;
     justify-content: center;
     gap: 10px;
@@ -45,8 +72,8 @@
     font-weight: 500;
     padding: 8px 18px;
     border-radius: 30px;
-    border: 1px solid var(--border);
-    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    background: rgba(74, 14, 24, 0.45);
     transition: 0.3s;
     letter-spacing: 0.5px;
   }
@@ -154,7 +181,7 @@
   .project-card {
     background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
     padding: 28px; transition: 0.3s; display: flex; flex-direction: column;
-    cursor: pointer; /* Курсор-указатель, чтобы было видно, что карточка кликабельна */
+    cursor: pointer;
   }
   .project-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
   .project-card .tag {
@@ -187,7 +214,7 @@
   .single-image { margin-bottom: 18px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #2a050c; }
   .single-image img { display: block; }
 
-  /* --- ЛАЙТБОКС (МОДАЛЬНОЕ ОКНО С ГАЛЕРЕЕЙ) --- */
+  /* --- ЛАЙТБОКС --- */
   .lightbox {
     display: none;
     position: fixed;
@@ -231,7 +258,31 @@
   }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-  footer { padding: 60px 20px; text-align: center; background: var(--bg-card); }
+  /* --- НОВОЕ: ПОДВАЛ С ТЕКСТУРОЙ МЯТОЙ БУМАГИ --- */
+  footer {
+    padding: 60px 20px;
+    text-align: center;
+    background: var(--bg-card);
+    position: relative;
+    overflow: hidden;
+    /* Мятая бумага: базовый градиент + SVG-текстура складок */
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015 0.025' numOctaves='4' seed='7'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.9'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.55'/%3E%3C/svg%3E"),
+      linear-gradient(135deg, #4a0e18 0%, #3b0811 40%, #2a050c 100%);
+    background-blend-mode: overlay, normal;
+    border-top: 1px solid var(--glass-border);
+  }
+  /* Дополнительный слой складок (крупные грани) */
+  footer::before {
+    content: '';
+    position: absolute; inset: 0;
+    pointer-events: none;
+    opacity: var(--paper-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.008 0.012' numOctaves='2' seed='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+  }
+  footer > * { position: relative; z-index: 1; }
+
   footer h2 { font-size: 1.8em; margin-bottom: 30px; font-weight: 400; }
   .contacts-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; max-width: 800px; margin: 0 auto; text-align: left; }
   .contacts-text p { color: var(--muted); font-family: system-ui, sans-serif; margin-bottom: 10px; }
@@ -267,6 +318,11 @@
     .screens-3 { grid-template-columns: repeat(2, 1fr); }
     .photo-gallery { grid-template-columns: repeat(2, 1fr); }
     .about-facts { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Уважение к настройкам пользователя: меньше движения */
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
   }
 </style>
 </head>
@@ -397,102 +453,4 @@
         <div class="photo-gallery">
           <img src="Ф1.png" alt="Фото 1"><img src="Ф2.png" alt="Фото 2"><img src="Ф3.png" alt="Фото 3">
         </div>
-        <p>Авторская серия аналоговых фотографий. Игра света и тени, портретные и постановочные кадры.</p>
-      </div>
-
-      <div class="project-card" data-gallery="Б1.png">
-        <span class="tag">3D-моделирование</span>
-        <h3>3D-моделирование в Blender</h3>
-        <div class="single-image">
-          <img src="Б1.png" alt="3D-сцена в Blender" onerror="if(this.src.indexOf('.png')!==-1)this.src='Б1.jpg';else if(this.src.indexOf('.jpg')!==-1)this.src='Б1';else this.style.display='none';">
-        </div>
-        <p>Создание трёхмерных объектов и композиций: моделирование, работа с материалами, светом и рендерингом сцены.</p>
-      </div>
-
-      <div class="project-card" data-gallery="А1.png,А2.png">
-        <span class="tag">Айдентика и мерч</span>
-        <h3>Разработка айдентики и мерча</h3>
-        <div class="screens-2">
-          <img src="А1.png" alt="Айдентика — мерч 7 Граней" onerror="if(this.src.indexOf('.png')!==-1)this.src='А1.jpg';else if(this.src.indexOf('.jpg')!==-1)this.src='А1';else this.style.display='none';">
-          <img src="А2.png" alt="Айдентика — мерч Гжель" onerror="if(this.src.indexOf('.png')!==-1)this.src='А2.jpg';else if(this.src.indexOf('.jpg')!==-1)this.src='А2';else this.style.display='none';">
-        </div>
-        <p>Создание фирменного стиля и мерча: логотипы, паттерны, цветовая палитра, брендированная продукция и носители.</p>
-      </div>
-
-    </div>
-  </section>
-</div>
-
-<footer id="contacts">
-  <h2>Мои контакты</h2>
-  <div class="contacts-grid">
-    <div class="contacts-text">
-      <p>Телефон: <a href="tel:+79648839539">+7 964 883 95 39</a></p>
-      <p>Почта: <a href="mailto:nastya_bey_1@mail.ru">nastya_bey_1@mail.ru</a></p>
-      <p>Telegram: <a href="https://t.me/heynaastya">@heynaastya</a></p>
-    </div>
-    <div class="qr-block">
-      <img id="qrImg" src="qr-code.jpg" alt="QR-код Telegram"
-           onerror="if(this.src.indexOf('qr-code.jpg')!==-1)this.src='qr-code.png';else if(this.src.indexOf('qr-code.png')!==-1)this.src='qr-code';else this.style.display='none';">
-      <span>Наведи, чтобы написать</span>
-    </div>
-  </div>
-</footer>
-
-<!-- МОДАЛЬНОЕ ОКНО ДЛЯ ВСЕХ ФОТО ПРОЕКТА -->
-<div class="lightbox" id="lightbox">
-  <div class="lightbox-header">
-    <span id="lightbox-title">Проект</span>
-    <span class="lightbox-close" id="lightbox-close">✕</span>
-  </div>
-  <div class="lightbox-gallery" id="lightbox-gallery"></div>
-</div>
-
-<script>
-  const cards = document.querySelectorAll('.project-card');
-  const lightbox = document.getElementById('lightbox');
-  const gallery = document.getElementById('lightbox-gallery');
-  const titleEl = document.getElementById('lightbox-title');
-  const closeBtn = document.getElementById('lightbox-close');
-
-  cards.forEach(card => {
-    card.addEventListener('click', () => {
-      const galleryData = card.getAttribute('data-gallery');
-      const title = card.querySelector('h3')?.textContent || 'Проект';
-
-      // Если галерея пустая (проект без фото) — ничего не открываем
-      if (!galleryData) return;
-
-      const files = galleryData.split(',').map(s => s.trim()).filter(Boolean);
-      gallery.innerHTML = '';
-
-      files.forEach(file => {
-        const img = document.createElement('img');
-        img.src = file;
-        img.alt = title;
-        img.onerror = function() {
-          if (file.endsWith('.png')) this.src = file.replace('.png', '.jpg');
-          else if (file.endsWith('.jpg')) this.src = file.replace('.jpg', '');
-          else this.style.display = 'none';
-        };
-        gallery.appendChild(img);
-      });
-
-      titleEl.textContent = title;
-      lightbox.classList.add('open');
-    });
-  });
-
-  closeBtn.addEventListener('click', () => lightbox.classList.remove('open'));
-
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) lightbox.classList.remove('open');
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') lightbox.classList.remove('open');
-  });
-</script>
-
-</body>
-</html>
+        <p>Авторская серия аналогов
