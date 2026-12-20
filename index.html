@@ -1,368 +1,498 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Портфолио — Анастасия Ощепкина</title>
-  <meta name="description" content="Веб-разработчик и дизайнер. Создаю сайты, мобильные приложения, полиграфию и визуальные проекты.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Портфолио — Анастасия Ощепкина</title>
+<style>
+  :root {
+    --bg: #3b0811;
+    --bg-card: #4a0e18;
+    --bg-dark: #2a050c;
+    --text: #f5e6e8;
+    --muted: #c9a0a8;
+    --accent: #e8b4bc;
+    --border: #6b1a28;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-    :root {
-      --burgundy: #4a0e1a;
-      --burgundy-dark: #2e0810;
-      --cream: #f5efe6;
-      --olive: #6b6b3a;
-      --text: #1a1a1a;
-      --text-light: #f5efe6;
-    }
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(42, 5, 12, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    flex-wrap: wrap;
+  }
+  .top-nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-family: system-ui, sans-serif;
+    font-size: 0.95em;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    transition: 0.3s;
+    letter-spacing: 0.5px;
+  }
+  .top-nav a:hover {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
 
-    body {
-      font-family: 'Montserrat', sans-serif;
-      color: var(--text);
-      background: var(--cream);
-      line-height: 1.6;
-    }
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 24px;
+    min-height: 80vh;
+  }
+  .hero-text h1 {
+    font-size: 3.2em;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+  .hero-text .sub {
+    font-size: 1.1em;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    font-family: system-ui, sans-serif;
+  }
+  .hero-text .line {
+    width: 60px; height: 2px; background: var(--accent); margin-bottom: 25px;
+  }
+  .hero-image img {
+    width: 100%;
+    max-width: 420px;
+    display: block;
+    margin: 0 auto;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
 
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .about-section {
+    padding: 70px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .about-text p {
+    font-family: system-ui, sans-serif;
+    font-size: 1em;
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.8;
+  }
+  .about-text p strong { color: var(--text); }
+  .about-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .fact-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px; text-align: center; transition: 0.3s;
+  }
+  .fact-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .fact-card .num {
+    display: block; font-size: 1.8em; font-weight: 700; color: var(--accent);
+    font-family: system-ui, sans-serif; margin-bottom: 4px;
+  }
+  .fact-card .label {
+    font-family: system-ui, sans-serif; font-size: 0.8em; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
 
-    /* Хедер стеклянный */
-    .header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: rgba(74, 14, 26, 0.55);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(245, 239, 230, 0.15);
-    }
-    .header__inner {
-      max-width: 1200px; margin: 0 auto; padding: 16px 24px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 24px; color: var(--cream); text-decoration: none;
-    }
-    .nav { display: flex; gap: 24px; }
-    .nav a {
-      color: var(--cream); text-decoration: none; font-size: 14px;
-      opacity: 0.85; transition: opacity 0.2s;
-    }
-    .nav a:hover { opacity: 1; }
+  .tools-section { padding: 70px 0; border-bottom: 1px solid var(--border); }
+  .tools-title { text-align: center; font-size: 1.8em; font-weight: 400; margin-bottom: 10px; color: #fff; }
+  .tools-sub { text-align: center; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.95em; margin-bottom: 45px; }
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+  .tool {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px; transition: 0.3s; display: flex; flex-direction: column; gap: 12px;
+  }
+  .tool:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+  .tool-header { display: flex; align-items: center; gap: 14px; }
+  .tool .icon { font-size: 1.8em; line-height: 1; }
+  .tool .name { font-family: system-ui, sans-serif; font-size: 1.05em; font-weight: 600; color: var(--accent); letter-spacing: 0.5px; }
+  .tool p { font-family: system-ui, sans-serif; font-size: 0.9em; color: var(--muted); line-height: 1.6; }
+  .tool .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .tool .tag-list span {
+    font-family: system-ui, sans-serif; font-size: 0.72em; color: var(--accent);
+    background: rgba(232, 180, 188, 0.1); border: 1px solid var(--border);
+    padding: 3px 10px; border-radius: 20px;
+  }
 
-    /* Кнопки */
-    .btn {
-      display: inline-block; padding: 12px 24px;
-      background: var(--olive); color: var(--cream);
-      text-decoration: none; border: none; border-radius: 6px;
-      font-size: 14px; cursor: pointer; transition: background 0.2s;
-    }
-    .btn:hover { background: #55552e; }
-    .btn--small { padding: 8px 16px; font-size: 13px; }
-    .btn--outline {
-      background: transparent; border: 1px solid var(--burgundy); color: var(--burgundy);
-    }
+  section { padding: 70px 0; border-bottom: 1px solid var(--border); }
+  .section-title { font-size: 1.8em; font-weight: 400; margin-bottom: 40px; text-align: center; letter-spacing: 1px; }
+  .section-title::after { content: ''; display: block; width: 60px; height: 2px; background: var(--accent); margin: 15px auto 0; }
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+  .project-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 28px; transition: 0.3s; display: flex; flex-direction: column;
+    cursor: pointer; /* Курсор-указатель, чтобы было видно, что карточка кликабельна */
+  }
+  .project-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+  .project-card .tag {
+    font-size: 0.75em; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--accent); margin-bottom: 12px; font-family: system-ui, sans-serif;
+  }
+  .project-card h3 { font-size: 1.3em; font-weight: 400; margin-bottom: 12px; }
+  .project-card p { font-size: 0.95em; color: var(--muted); font-family: system-ui, sans-serif; line-height: 1.7; }
 
-    /* Первый экран */
-    .hero {
-      min-height: 100vh; display: flex; align-items: center; padding: 0 24px;
-      background:
-        linear-gradient(90deg, rgba(46,8,16,0.85) 0%, rgba(46,8,16,0.35) 60%),
-        url('hero.png') center/cover no-repeat;
-      color: var(--cream);
-    }
-    .hero__content { max-width: 640px; }
-    .hero__label { letter-spacing: 3px; font-size: 13px; opacity: 0.8; }
-    .hero__title {
-      font-family: 'Playfair Display', serif;
-      font-size: 64px; line-height: 1.1; margin: 16px 0;
-    }
-    .hero__title span { color: var(--olive); }
-    .hero__subtitle { font-size: 18px; margin-bottom: 32px; opacity: 0.9; }
+  .screens-3, .app-screens, .video-gallery, .photo-gallery, .screens-2 {
+    display: grid; gap: 8px; margin-bottom: 18px;
+  }
+  .screens-3 img, .app-screens img, .video-gallery img, .photo-gallery img, .screens-2 img, .single-image img {
+    width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border);
+    background: #2a050c; transition: 0.3s;
+  }
+  .project-card:hover .screens-3 img,
+  .project-card:hover .app-screens img,
+  .project-card:hover .video-gallery img,
+  .project-card:hover .photo-gallery img,
+  .project-card:hover .screens-2 img,
+  .project-card:hover .single-image img {
+    transform: scale(1.02);
+  }
+  .screens-3 { grid-template-columns: repeat(3, 1fr); }
+  .app-screens { grid-template-columns: repeat(5, 1fr); }
+  .video-gallery { grid-template-columns: repeat(2, 1fr); }
+  .photo-gallery { grid-template-columns: repeat(3, 1fr); }
+  .screens-2 { grid-template-columns: repeat(2, 1fr); }
+  .single-image { margin-bottom: 18px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #2a050c; }
+  .single-image img { display: block; }
 
-    /* Секции */
-    .section { padding: 96px 0; }
-    .section--cream { background: var(--cream); }
-    .section--burgundy { background: var(--burgundy); color: var(--cream); }
-    .section__title {
-      font-family: 'Playfair Display', serif;
-      font-size: 42px; margin-bottom: 32px;
-    }
-    .section__title--light { color: var(--cream); }
-    .section__subtitle { margin-bottom: 48px; opacity: 0.85; }
-    .section__head { display: flex; justify-content: space-between; align-items: center; }
+  /* --- ЛАЙТБОКС (МОДАЛЬНОЕ ОКНО С ГАЛЕРЕЕЙ) --- */
+  .lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(20, 3, 6, 0.95);
+    padding: 40px 20px;
+    overflow-y: auto;
+    animation: fadeIn 0.2s ease;
+  }
+  .lightbox.open { display: flex; flex-direction: column; align-items: center; }
+  .lightbox-header {
+    width: 100%; max-width: 1200px;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+    color: #fff;
+    font-family: system-ui, sans-serif;
+    font-size: 1.2em;
+  }
+  .lightbox-close {
+    font-size: 2em; color: var(--accent); cursor: pointer;
+    transition: 0.2s; line-height: 1;
+  }
+  .lightbox-close:hover { color: #fff; transform: scale(1.1); }
+  .lightbox-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 1200px;
+    justify-content: center;
+  }
+  .lightbox-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid var(--accent);
+    background: #2a050c;
+    box-shadow: 0 0 30px rgba(232,180,188,0.15);
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-    /* Зернистый фон */
-    .grain { position: relative; }
-    .grain::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-    }
+  footer { padding: 60px 20px; text-align: center; background: var(--bg-card); }
+  footer h2 { font-size: 1.8em; margin-bottom: 30px; font-weight: 400; }
+  .contacts-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; max-width: 800px; margin: 0 auto; text-align: left; }
+  .contacts-text p { color: var(--muted); font-family: system-ui, sans-serif; margin-bottom: 10px; }
+  .contacts-text a { color: var(--accent); text-decoration: none; }
+  .contacts-text a:hover { text-decoration: underline; }
+  .qr-block { text-align: center; }
+  .qr-block img {
+    width: 140px; height: 140px; border-radius: 12px; border: 2px solid var(--accent);
+    background: transparent; display: block; margin: 0 auto 8px;
+  }
+  .qr-block span { font-family: system-ui, sans-serif; font-size: 0.8em; color: var(--muted); }
 
-    /* О себе — прозрачное фото */
-    .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
-    .about__text p { margin-bottom: 16px; }
-    .about__image {
-      display: flex; justify-content: center; align-items: flex-end;
-      background: transparent; position: relative; z-index: 1;
-    }
-    .about__image img {
-      width: 100%; max-width: 420px; height: auto; display: block;
-      background: transparent; border-radius: 0;
-      filter: drop-shadow(0 20px 30px rgba(46, 8, 16, 0.35));
-    }
-    .stats { display: flex; gap: 32px; margin-top: 32px; flex-wrap: wrap; }
-    .stat { display: flex; flex-direction: column; }
-    .stat strong { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--burgundy); }
-    .stat span { font-size: 13px; opacity: 0.7; }
-
-    /* Инструменты */
-    .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
-    .tool {
-      padding: 24px; border: 1px solid rgba(245, 239, 230, 0.15); border-radius: 8px;
-      background: rgba(245, 239, 230, 0.05);
-    }
-    .tool__icon { font-size: 28px; display: block; margin-bottom: 12px; }
-    .tool h3 { font-size: 18px; margin-bottom: 8px; }
-    .tool p { font-size: 13px; opacity: 0.85; margin-bottom: 12px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tags span {
-      font-size: 11px; padding: 4px 8px; border-radius: 4px;
-      background: rgba(107, 107, 58, 0.4); color: var(--cream);
-    }
-
-    /* Проекты — 8 карточек */
-    .projects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-    .project__image {
-      overflow: hidden; border-radius: 8px; margin-bottom: 16px;
-      background: var(--burgundy-dark); aspect-ratio: 4 / 3;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .project__image img {
-      width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s;
-    }
-    .project:hover .project__image img { transform: scale(1.05); }
-    .project__tag {
-      display: inline-block; font-size: 11px; padding: 4px 8px;
-      background: var(--burgundy); color: var(--cream); border-radius: 4px; margin-bottom: 8px;
-    }
-    .project__title { font-size: 16px; margin-bottom: 6px; line-height: 1.3; }
-    .project__desc { font-size: 13px; opacity: 0.8; }
-
-    /* Контакты */
-    .contact { max-width: 600px; }
-    .contact__text { margin-bottom: 32px; opacity: 0.9; }
-    .form { display: flex; flex-direction: column; gap: 16px; }
-    .form input, .form textarea {
-      padding: 12px 16px; border: none; border-radius: 6px;
-      font-family: inherit; font-size: 14px;
-    }
-    .form textarea { resize: vertical; }
-
-    /* Подвал — мятая бумага */
-    .footer {
-      background:
-        linear-gradient(rgba(46,8,16,0.9), rgba(46,8,16,0.9)),
-        url('B9.png') center/cover no-repeat;
-      padding: 48px 24px; color: var(--cream);
-    }
-    .footer__inner {
-      max-width: 1200px; margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 16px;
-    }
-    .footer__logo { font-family: 'Playfair Display', serif; font-size: 28px; }
-    .footer__copy { font-size: 13px; opacity: 0.7; }
-    .footer__socials { display: flex; gap: 16px; }
-    .footer__socials a { color: var(--cream); text-decoration: none; font-size: 13px; opacity: 0.8; }
-
-    @media (max-width: 1024px) {
-      .projects { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 768px) {
-      .nav { display: none; }
-      .hero__title { font-size: 42px; }
-      .about { grid-template-columns: 1fr; gap: 32px; }
-      .projects { grid-template-columns: 1fr; }
-      .section { padding: 64px 0; }
-      .section__title { font-size: 32px; }
-    }
-  </style>
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding: 40px 20px; min-height: auto; }
+    .hero-text h1 { font-size: 2.3em; }
+    .hero-text .line { margin: 0 auto 25px; }
+    .hero-image img { max-width: 300px; }
+    .section-title { font-size: 1.5em; }
+    .projects { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: 1fr; }
+    .contacts-grid { grid-template-columns: 1fr; text-align: center; }
+    .top-nav { gap: 8px; padding: 10px 12px; }
+    .top-nav a { font-size: 0.85em; padding: 6px 14px; }
+    .app-screens { grid-template-columns: repeat(3, 1fr); }
+    .video-gallery { grid-template-columns: 1fr; }
+    .screens-2 { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .hero-text h1 { font-size: 1.9em; }
+    .container { padding: 0 16px; }
+    .app-screens { grid-template-columns: repeat(2, 1fr); }
+    .screens-3 { grid-template-columns: repeat(2, 1fr); }
+    .photo-gallery { grid-template-columns: repeat(2, 1fr); }
+    .about-facts { grid-template-columns: 1fr 1fr; }
+  }
+</style>
 </head>
 <body>
 
-  <header class="header">
-    <div class="header__inner">
-      <a href="#top" class="logo">А.</a>
-      <nav class="nav">
-        <a href="#about">О себе</a>
-        <a href="#tools">Инструменты</a>
-        <a href="#projects">Проекты</a>
-        <a href="#contact">Контакты</a>
-      </nav>
-      <a href="#contact" class="btn btn--small">Связаться →</a>
-    </div>
-  </header>
+<nav class="top-nav">
+  <a href="#hero">Главная</a>
+  <a href="#about">О себе</a>
+  <a href="#tools">Инструменты</a>
+  <a href="#projects">Проекты</a>
+  <a href="#contacts">Контакты</a>
+</nav>
 
-  <section id="top" class="hero">
-    <div class="hero__content">
-      <p class="hero__label">ПОРТФОЛИО</p>
-      <h1 class="hero__title">Я Ощепкина<br><span>Анастасия</span></h1>
-      <p class="hero__subtitle">Веб-разработчик и дизайнер.<br>Создаю сайты, мобильные приложения, полиграфию и визуальные проекты.</p>
-      <a href="#about" class="btn">О себе ↓</a>
+<div class="container" id="hero">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="sub">Портфолио</div>
+      <h1>Я Ощепкина<br>Анастасия</h1>
+      <div class="line"></div>
+      <p style="font-family: system-ui, sans-serif; color: var(--muted); max-width: 380px;">
+        Веб-разработчик и дизайнер. Создаю сайты, мобильные приложения, полиграфию и визуальные проекты.
+      </p>
     </div>
-  </section>
+    <div class="hero-image">
+      <img src="hero.jpg" alt="Анастасия Ощепкина" onerror="this.onerror=null; this.src='hero.png';">
+    </div>
+  </div>
+</div>
 
-  <section id="about" class="section section--cream grain">
-    <div class="container about">
-      <div class="about__text">
-        <h2 class="section__title">О себе</h2>
-        <p>Меня зовут Анастасия Ощепкина, мне 20 лет. Я учусь в РГУ им. А.Н. Косыгина и развиваюсь в сфере дизайна и веб-разработки.</p>
+<div class="about-section" id="about">
+  <div class="container">
+    <h2 class="section-title">О себе</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Меня зовут <strong>Анастасия Ощепкина</strong>, мне 20 лет. Я учусь в <strong>РГУ им. А.Н. Косыгина</strong> и развиваюсь в сфере дизайна и веб-разработки.</p>
         <p>Создаю сайты, мобильные приложения, занимаюсь айдентикой, рекламной графикой, 3D-моделированием и фотографией. Люблю, когда проект цельный: от идеи и структуры до аккуратной вёрстки и типографики.</p>
         <p>В работе использую Figma, Photoshop, Illustrator, After Effects, Tilda, Blender, а также HTML, CSS, JavaScript и PHP. Открыта к интересным проектам и коллаборациям.</p>
-        <div class="stats">
-          <div class="stat"><strong>20</strong><span>лет</span></div>
-          <div class="stat"><strong>РГУ</strong><span>им. Косыгина</span></div>
-          <div class="stat"><strong>10+</strong><span>инструментов</span></div>
-          <div class="stat"><strong>5</strong><span>направлений</span></div>
+      </div>
+      <div class="about-facts">
+        <div class="fact-card"><span class="num">20</span><span class="label">Лет</span></div>
+        <div class="fact-card"><span class="num">РГУ</span><span class="label">им. Косыгина</span></div>
+        <div class="fact-card"><span class="num">10+</span><span class="label">Инструментов</span></div>
+        <div class="fact-card"><span class="num">5</span><span class="label">Направлений</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tools-section" id="tools">
+  <div class="container">
+    <h2 class="tools-title">Инструменты</h2>
+    <p class="tools-sub">Программы и технологии, с которыми я работаю каждый день</p>
+    <div class="tools-grid">
+      <div class="tool"><div class="tool-header"><span class="icon">🎨</span><span class="name">Figma</span></div><p>Основной инструмент для создания интерфейсов: прототипы, макеты, дизайн-системы и совместная работа с командой.</p><div class="tag-list"><span>UI/UX</span><span>Прототипы</span><span>Auto-layout</span></div></div>
+      <div class="tool"><div class="tool-header"><span class="icon">🖼️</span><span class="name">Photoshop</span></div><p>Обработка изображений, ретушь, коллажи и подготовка графики для сайтов и печатных материалов.</p><div class="tag-list"><span>Ретушь</span><span>Коллаж</span><span>Цветокоррекция</span></div></div>
+      <div class="tool"><div class="tool-header"><span class="icon">✒️</span><span class="name">Illustrator</span></div><p>Создание векторной графики: логотипы, иконки, иллюстрации, паттерны и полиграфия.</p><div class="tag-list"><span>Вектор</span><span>Логотипы</span><span>Иллюстрации</span></div></div>
+      <div class="tool"><div class="tool-header"><span class="icon">📐</span><span class="name">Adobe XD</span></div><p>Проектирование пользовательских интерфейсов и кликабельных прототипов для мобильных и веб-приложений.</p><div class="tag-list"><span>Прототипы</span><span>Мобильные</span><span>UX</span></div></div>
+      <div class="tool"><div class="tool-header"><span class="icon">🎬</span><span class="name">After Effects</span></div><p>Моушн-дизайн, анимация элементов интерфейса, промо-ролики и динамичная графика.</p><div class="tag-list"><span>Анимация</span><span>Моушн</span><span>Видео</span></div></div>
+      <div class="tool"><div class="tool-header"><span class="icon">🌐</span><span class="name">Tilda</span></div><p>Сборка лендингов и сайтов-портфолио без кода: адаптивные блоки, настройка форм и SEO-базовые вещи.</p><div class="tag-list"><span>Лендинги</span><span>Zero-code</span><span>Адаптивность</span></div></div>
+      <div class="tool"><div class="tool-header"><span class="icon">💻</span><span class="name">HTML</span></div><p>Семантическая разметка страниц, доступность и базовая структура любого веб-проекта.</p><div class="tag-list"><span>Семантика</span><span>Доступность</span><span>Структура</span></div></div>
+      <div class="tool"><div class="tool-header"><span class="icon">🎨</span><span class="name">CSS</span></div><p>Оформление сайтов: адаптивная вёрстка, флексбоксы, гриды, анимации и кастомные стили.</p><div class="tag-list"><span>Flexbox</span><span>Grid</span><span>Адаптивность</span></div></div>
+      <div class="tool"><div class="tool-header"><span class="icon">⚡</span><span class="name">JavaScript</span></div><p>Интерактивность на страницах: меню, слайдеры, формы, динамические элементы и работа с API.</p><div class="tag-list"><span>DOM</span><span>События</span><span>API</span></div></div>
+      <div class="tool"><div class="tool-header"><span class="icon">🗄️</span><span class="name">PHP / БД</span></div><p>Серверная логика, обработка форм, авторизация и работа с базами данных (MySQL).</p><div class="tag-list"><span>Backend</span><span>MySQL</span><span>Формы</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="container" id="projects">
+  <section>
+    <h2 class="section-title">Проекты</h2>
+    <div class="projects">
+
+      <div class="project-card" data-gallery="">
+        <span class="tag">Веб-дизайн</span>
+        <h3>Персональный сайт-портфолио</h3>
+        <p>Разработка концепции и дизайна личного сайта. Тёмная цветовая гамма, акцент на визуальном образе и типографике.</p>
+      </div>
+
+      <div class="project-card" data-gallery="С1.png,С2.png,С3.png">
+        <span class="tag">Веб-дизайн</span>
+        <h3>Сайт цветочного магазина «Букетная Симфония»</h3>
+        <div class="screens-3">
+          <img src="С1.png" alt="Цветочный сайт 1" onerror="if(this.src.indexOf('.png')!==-1)this.src='С1.jpg';else this.style.display='none';">
+          <img src="С2.png" alt="Цветочный сайт 2" onerror="if(this.src.indexOf('.png')!==-1)this.src='С2.jpg';else this.style.display='none';">
+          <img src="С3.png" alt="Цветочный сайт 3" onerror="if(this.src.indexOf('.png')!==-1)this.src='С3.jpg';else this.style.display='none';">
         </div>
+        <p>Создание сайта для магазина цветов: разработка структуры, дизайн каталога, страниц с букетами и формы заказа.</p>
       </div>
-      <div class="about__image">
-        <img src="A1.png" alt="Анастасия Ощепкина">
+
+      <div class="project-card" data-gallery="ПР1.png,ПР2.png,ПР3.png">
+        <span class="tag">Веб-разработка</span>
+        <h3>Сайт-портфолио 2.0</h3>
+        <div class="screens-3">
+          <img src="ПР1.png" alt="Портфолио 2.0 — экран 1" onerror="if(this.src.indexOf('.png')!==-1)this.src='ПР1.jpg';else this.style.display='none';">
+          <img src="ПР2.png" alt="Портфолио 2.0 — экран 2" onerror="if(this.src.indexOf('.png')!==-1)this.src='ПР2.jpg';else this.style.display='none';">
+          <img src="ПР3.png" alt="Портфолио 2.0 — экран 3" onerror="if(this.src.indexOf('.png')!==-1)this.src='ПР3.jpg';else this.style.display='none';">
+        </div>
+        <p>Обновлённая версия портфолио с современной подачей проектов, галереей работ и адаптацией под мобильные.</p>
       </div>
+
+      <div class="project-card" data-gallery="П1.png,П2.png,П3.png,П4.png,П5.png">
+        <span class="tag">Мобильное приложение</span>
+        <h3>Приложение для поиска историй</h3>
+        <div class="app-screens">
+          <img src="П1.png" alt="Экран 1" onerror="if(this.src.indexOf('.png')!==-1)this.src='П1.jpg';else this.style.display='none';">
+          <img src="П2.png" alt="Экран 2" onerror="if(this.src.indexOf('.png')!==-1)this.src='П2.jpg';else this.style.display='none';">
+          <img src="П3.png" alt="Экран 3" onerror="if(this.src.indexOf('.png')!==-1)this.src='П3.jpg';else this.style.display='none';">
+          <img src="П4.png" alt="Экран 4" onerror="if(this.src.indexOf('.png')!==-1)this.src='П4.jpg';else this.style.display='none';">
+          <img src="П5.png" alt="Экран 5" onerror="if(this.src.indexOf('.png')!==-1)this.src='П5.jpg';else this.style.display='none';">
+        </div>
+        <p>Дизайн мобильного приложения: экраны ленты, профиля и поиска. Работа с навигацией и карточками историй.</p>
+      </div>
+
+      <div class="project-card" data-gallery="В1.png,В2.png,В3.png,В4.png,В5.png,В6.png,В7.png,В8.png,В9.png">
+        <span class="tag">Рекламное видео</span>
+        <h3>Рекламный ролик для ресторана «7 Граней»</h3>
+        <div class="video-gallery">
+          <img src="В1.png" alt="Кадр 1"><img src="В2.png" alt="Кадр 2"><img src="В3.png" alt="Кадр 3">
+          <img src="В4.png" alt="Кадр 4"><img src="В5.png" alt="Кадр 5"><img src="В6.png" alt="Кадр 6">
+          <img src="В7.png" alt="Кадр 7"><img src="В8.png" alt="Кадр 8"><img src="В9.png" alt="Кадр 9">
+        </div>
+        <p>Серия постеров, афиш и рекламный ролик для ресторана с бильярдом. Работа с крупной типографикой, контрастным светом и атмосферой заведения.</p>
+      </div>
+
+      <div class="project-card" data-gallery="Ф1.png,Ф2.png,Ф3.png">
+        <span class="tag">Фотография</span>
+        <h3>Съёмка на плёнку</h3>
+        <div class="photo-gallery">
+          <img src="Ф1.png" alt="Фото 1"><img src="Ф2.png" alt="Фото 2"><img src="Ф3.png" alt="Фото 3">
+        </div>
+        <p>Авторская серия аналоговых фотографий. Игра света и тени, портретные и постановочные кадры.</p>
+      </div>
+
+      <div class="project-card" data-gallery="Б1.png">
+        <span class="tag">3D-моделирование</span>
+        <h3>3D-моделирование в Blender</h3>
+        <div class="single-image">
+          <img src="Б1.png" alt="3D-сцена в Blender" onerror="if(this.src.indexOf('.png')!==-1)this.src='Б1.jpg';else if(this.src.indexOf('.jpg')!==-1)this.src='Б1';else this.style.display='none';">
+        </div>
+        <p>Создание трёхмерных объектов и композиций: моделирование, работа с материалами, светом и рендерингом сцены.</p>
+      </div>
+
+      <div class="project-card" data-gallery="А1.png,А2.png">
+        <span class="tag">Айдентика и мерч</span>
+        <h3>Разработка айдентики и мерча</h3>
+        <div class="screens-2">
+          <img src="А1.png" alt="Айдентика — мерч 7 Граней" onerror="if(this.src.indexOf('.png')!==-1)this.src='А1.jpg';else if(this.src.indexOf('.jpg')!==-1)this.src='А1';else this.style.display='none';">
+          <img src="А2.png" alt="Айдентика — мерч Гжель" onerror="if(this.src.indexOf('.png')!==-1)this.src='А2.jpg';else if(this.src.indexOf('.jpg')!==-1)this.src='А2';else this.style.display='none';">
+        </div>
+        <p>Создание фирменного стиля и мерча: логотипы, паттерны, цветовая палитра, брендированная продукция и носители.</p>
+      </div>
+
     </div>
   </section>
+</div>
 
-  <section id="tools" class="section section--burgundy">
-    <div class="container">
-      <h2 class="section__title section__title--light">Инструменты</h2>
-      <p class="section__subtitle">Программы и технологии, с которыми я работаю каждый день</p>
-      <div class="tools">
-        <div class="tool"><span class="tool__icon">🎨</span><h3>Figma</h3><p>Основной инструмент для создания интерфейсов: прототипы, макеты, дизайн-системы и совместная работа с командой.</p><div class="tags"><span>UI/UX</span><span>Прототипы</span><span>Auto-layout</span></div></div>
-        <div class="tool"><span class="tool__icon">🖼️</span><h3>Photoshop</h3><p>Обработка изображений, ретушь, коллажи и подготовка графики для сайтов и печатных материалов.</p><div class="tags"><span>Ретушь</span><span>Коллаж</span><span>Цветокоррекция</span></div></div>
-        <div class="tool"><span class="tool__icon">✒️</span><h3>Illustrator</h3><p>Создание векторной графики: логотипы, иконки, иллюстрации, паттерны и полиграфия.</p><div class="tags"><span>Вектор</span><span>Логотипы</span><span>Иллюстрации</span></div></div>
-        <div class="tool"><span class="tool__icon">📐</span><h3>Adobe XD</h3><p>Проектирование пользовательских интерфейсов и кликабельных прототипов для мобильных и веб-приложений.</p><div class="tags"><span>Прототипы</span><span>Мобильные</span><span>UX</span></div></div>
-        <div class="tool"><span class="tool__icon">🎬</span><h3>After Effects</h3><p>Моушн-дизайн, анимация элементов интерфейса, промо-ролики и динамичная графика.</p><div class="tags"><span>Анимация</span><span>Моушн</span><span>Видео</span></div></div>
-        <div class="tool"><span class="tool__icon">🌐</span><h3>Tilda</h3><p>Сборка лендингов и сайтов-портфолио без кода: адаптивные блоки, настройка форм и SEO-базовые вещи.</p><div class="tags"><span>Лендинги</span><span>Zero-code</span><span>Адаптивность</span></div></div>
-        <div class="tool"><span class="tool__icon">💻</span><h3>HTML</h3><p>Семантическая разметка страниц, доступность и базовая структура любого веб-проекта.</p><div class="tags"><span>Семантика</span><span>Доступность</span><span>Структура</span></div></div>
-        <div class="tool"><span class="tool__icon">🎨</span><h3>CSS</h3><p>Оформление сайтов: адаптивная вёрстка, флексбоксы, гриды, анимации и кастомные стили.</p><div class="tags"><span>Flexbox</span><span>Grid</span><span>Адаптивность</span></div></div>
-        <div class="tool"><span class="tool__icon">⚡</span><h3>JavaScript</h3><p>Интерактивность на страницах: меню, слайдеры, формы, динамические элементы и работа с API.</p><div class="tags"><span>DOM</span><span>События</span><span>API</span></div></div>
-        <div class="tool"><span class="tool__icon">🗄️</span><h3>PHP / БД</h3><p>Серверная логика, обработка форм, авторизация и работа с базами данных (MySQL).</p><div class="tags"><span>Backend</span><span>MySQL</span><span>Формы</span></div></div>
-      </div>
+<footer id="contacts">
+  <h2>Мои контакты</h2>
+  <div class="contacts-grid">
+    <div class="contacts-text">
+      <p>Телефон: <a href="tel:+79648839539">+7 964 883 95 39</a></p>
+      <p>Почта: <a href="mailto:nastya_bey_1@mail.ru">nastya_bey_1@mail.ru</a></p>
+      <p>Telegram: <a href="https://t.me/heynaastya">@heynaastya</a></p>
     </div>
-  </section>
-
-  <section id="projects" class="section section--cream grain">
-    <div class="container">
-      <div class="section__head">
-        <h2 class="section__title">Проекты</h2>
-        <a href="#" class="link">Все проекты →</a>
-      </div>
-      <div class="projects">
-        <article class="project">
-          <div class="project__image"><img src="ПР1.png" alt="Персональный сайт-портфолио"></div>
-          <span class="project__tag">Веб-дизайн</span>
-          <h3 class="project__title">Персональный сайт-портфолио</h3>
-          <p class="project__desc">Разработка концепции и дизайна личного сайта. Тёмная цветовая гамма, акцент на визуальном образе и типографике.</p>
-        </article>
-
-        <article class="project">
-          <div class="project__image"><img src="ПР2.png" alt="Сайт цветочного магазина «Букетная Симфония»"></div>
-          <span class="project__tag">Веб-дизайн</span>
-          <h3 class="project__title">Сайт цветочного магазина «Букетная Симфония»</h3>
-          <p class="project__desc">Создание сайта для магазина цветов: разработка структуры, дизайн каталога, страниц с букетами и формы заказа.</p>
-        </article>
-
-        <article class="project">
-          <div class="project__image"><img src="ПР3.png" alt="Сайт-портфолио 2.0"></div>
-          <span class="project__tag">Веб-разработка</span>
-          <h3 class="project__title">Сайт-портфолио 2.0</h3>
-          <p class="project__desc">Обновлённая версия портфолио с современной подачей проектов, галереей работ и адаптацией под мобильные.</p>
-        </article>
-
-        <article class="project">
-          <div class="project__image"><img src="ПР4.png" alt="Приложение для поиска историй"></div>
-          <span class="project__tag">Мобильное приложение</span>
-          <h3 class="project__title">Приложение для поиска историй</h3>
-          <p class="project__desc">Дизайн мобильного приложения: экраны ленты, профиля и поиска. Работа с навигацией и карточками историй.</p>
-        </article>
-
-        <article class="project">
-          <div class="project__image"><img src="ПР5.png" alt="Рекламный ролик для ресторана «7 Граней»"></div>
-          <span class="project__tag">Рекламное видео</span>
-          <h3 class="project__title">Рекламный ролик для ресторана «7 Граней»</h3>
-          <p class="project__desc">Серия постеров, афиш и рекламный ролик для ресторана с бильярдом. Работа с крупной типографикой, контрастным светом и атмосферой заведения.</p>
-        </article>
-
-        <article class="project">
-          <div class="project__image"><img src="B1.png" alt="Съёмка на плёнку"></div>
-          <span class="project__tag">Фотография</span>
-          <h3 class="project__title">Съёмка на плёнку</h3>
-          <p class="project__desc">Авторская серия аналоговых фотографий. Игра света и тени, портретные и постановочные кадры.</p>
-        </article>
-
-        <article class="project">
-          <div class="project__image"><img src="B2.png" alt="3D-моделирование в Blender"></div>
-          <span class="project__tag">3D-моделирование</span>
-          <h3 class="project__title">3D-моделирование в Blender</h3>
-          <p class="project__desc">Создание трёхмерных объектов и композиций: моделирование, работа с материалами, светом и рендерингом сцены.</p>
-        </article>
-
-        <article class="project">
-          <div class="project__image"><img src="B3.png" alt="Разработка айдентики и мерча"></div>
-          <span class="project__tag">Айдентика и мерч</span>
-          <h3 class="project__title">Разработка айдентики и мерча</h3>
-          <p class="project__desc">Создание фирменного стиля и мерча: логотипы, паттерны, цветовая палитра, брендированная продукция и носители.</p>
-        </article>
-      </div>
+    <div class="qr-block">
+      <img id="qrImg" src="qr-code.jpg" alt="QR-код Telegram"
+           onerror="if(this.src.indexOf('qr-code.jpg')!==-1)this.src='qr-code.png';else if(this.src.indexOf('qr-code.png')!==-1)this.src='qr-code';else this.style.display='none';">
+      <span>Наведи, чтобы написать</span>
     </div>
-  </section>
+  </div>
+</footer>
 
-  <section id="contact" class="section section--burgundy">
-    <div class="container contact">
-      <h2 class="section__title section__title--light">Связаться со мной</h2>
-      <p class="contact__text">Открыта к интересным проектам и коллаборациям.</p>
-      <form class="form">
-        <input type="text" placeholder="Ваше имя" required>
-        <input type="email" placeholder="Ваш email" required>
-        <textarea placeholder="Сообщение" rows="4"></textarea>
-        <button type="submit" class="btn">Отправить →</button>
-      </form>
-    </div>
-  </section>
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ ВСЕХ ФОТО ПРОЕКТА -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-header">
+    <span id="lightbox-title">Проект</span>
+    <span class="lightbox-close" id="lightbox-close">✕</span>
+  </div>
+  <div class="lightbox-gallery" id="lightbox-gallery"></div>
+</div>
 
-  <footer class="footer">
-    <div class="footer__inner">
-      <p class="footer__logo">А.</p>
-      <p class="footer__copy">© 2026, Анастасия Ощепкина</p>
-      <div class="footer__socials">
-        <a href="#">TG</a>
-        <a href="#">VK</a>
-        <a href="#">Be</a>
-      </div>
-    </div>
-  </footer>
+<script>
+  const cards = document.querySelectorAll('.project-card');
+  const lightbox = document.getElementById('lightbox');
+  const gallery = document.getElementById('lightbox-gallery');
+  const titleEl = document.getElementById('lightbox-title');
+  const closeBtn = document.getElementById('lightbox-close');
 
-  <script>
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', e => {
-        const target = document.querySelector(link.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const galleryData = card.getAttribute('data-gallery');
+      const title = card.querySelector('h3')?.textContent || 'Проект';
+
+      // Если галерея пустая (проект без фото) — ничего не открываем
+      if (!galleryData) return;
+
+      const files = galleryData.split(',').map(s => s.trim()).filter(Boolean);
+      gallery.innerHTML = '';
+
+      files.forEach(file => {
+        const img = document.createElement('img');
+        img.src = file;
+        img.alt = title;
+        img.onerror = function() {
+          if (file.endsWith('.png')) this.src = file.replace('.png', '.jpg');
+          else if (file.endsWith('.jpg')) this.src = file.replace('.jpg', '');
+          else this.style.display = 'none';
+        };
+        gallery.appendChild(img);
       });
-    });
 
-    document.querySelector('.form').addEventListener('submit', e => {
-      e.preventDefault();
-      alert('Спасибо! Сообщение отправлено.');
-      e.target.reset();
+      titleEl.textContent = title;
+      lightbox.classList.add('open');
     });
-  </script>
+  });
+
+  closeBtn.addEventListener('click', () => lightbox.classList.remove('open'));
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.classList.remove('open');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') lightbox.classList.remove('open');
+  });
+</script>
+
 </body>
 </html>
